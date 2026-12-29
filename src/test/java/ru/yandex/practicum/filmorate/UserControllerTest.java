@@ -26,8 +26,7 @@ public class UserControllerTest {
     void createsUserAndUsesLoginWhenNameIsEmpty() throws Exception {
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                   "email": "max@example.com",
                                   "login": "max",
                                   "name": "",
@@ -44,8 +43,7 @@ public class UserControllerTest {
     void rejectsUserWithInvalidEmail() throws Exception {
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                   "email": "maxexample.com",
                                   "login": "max",
                                   "name": "Максим",
@@ -68,8 +66,7 @@ public class UserControllerTest {
     void listsPreviouslyCreatedUser() throws Exception {
         mockMvc.perform(post("/users")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                            {
+                .content("{" + """
                               "email": "alex@example.com",
                               "login": "alex",
                               "name": "Александр",
@@ -87,8 +84,7 @@ public class UserControllerTest {
     void updatesExistingUserAndReturnsIt() throws Exception {
         String response = mockMvc.perform(post("/users")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                                {
+                .content("{" + """
                                   "email": "max@example.com",
                                   "login": "max",
                                   "name": "Максим",
@@ -104,8 +100,7 @@ public class UserControllerTest {
 
         mockMvc.perform(put("/users")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                                {
+                .content("{" + """
                                   "id": %d,
                                   "email": "max@example.com",
                                   "login": "max",

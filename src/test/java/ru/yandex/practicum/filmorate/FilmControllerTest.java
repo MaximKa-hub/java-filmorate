@@ -25,8 +25,7 @@ class FilmControllerTest {
     void createsFilmAndReturnsItWithAssignedId() throws Exception {
         mockMvc.perform(post("/films")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                 "name": "Матрица",
                                 "description": "Описание фильма",
                                 "releaseDate": "1999-10-14",
@@ -42,8 +41,7 @@ class FilmControllerTest {
     void rejectsFilmWithEmptyName() throws Exception {
         mockMvc.perform(post("/films")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                 "name": "",
                                 "description": "Описание фильма",
                                 "releaseDate": "1999-10-14",
@@ -57,8 +55,7 @@ class FilmControllerTest {
     void listsPreviouslyCreatedFilm() throws Exception {
         mockMvc.perform(post("/films")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                 "name": "Гладиатор",
                                 "description": "Фильм про гладиатора",
                                 "releaseDate": "2000-05-18",
@@ -76,8 +73,7 @@ class FilmControllerTest {
     void updatesExistingFilmAndReturnsIt() throws Exception {
         String response = mockMvc.perform(post("/films")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                   "name": "Чужой",
                                   "description": "Фантастический фильм",
                                   "releaseDate": "1979-05-25",
@@ -93,8 +89,7 @@ class FilmControllerTest {
 
         mockMvc.perform(put("/films")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
+                        .content("{" + """
                                   "id": %d,
                                   "name": "Чужой (1979)",
                                   "description": "Фантастический фильм",
